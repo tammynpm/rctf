@@ -231,6 +231,18 @@
           />
         {/snippet}
       </Tooltip>
+      <Tooltip label="FAQ">
+        {#snippet children({ props })}
+          <NavigationButton
+            {...props}
+            data-roving
+            href="/faq"
+            activePath="/faq"
+            label="FAQ"
+            icon={IconQuestion}
+          />
+        {/snippet}
+      </Tooltip>
     {/if}
     <ThemeToggle />
   </nav-end>
