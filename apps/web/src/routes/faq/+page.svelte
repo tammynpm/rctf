@@ -31,7 +31,7 @@ Before the competition. You can pre-register at https://minuteman.umasscybersec.
 To receive help with a question that is not listed above or in <#1293714255568441394> , you can either ask in the <#1293723875456323584>, or open a ticket in <#1293718361825345567> .
 
 ## What is the flag format?
-`MINUTEMAN{test_flag}`
+\`MINUTEMAN{test_flag}\`
 `
 </script>
 
