@@ -80,6 +80,13 @@
         show: true,
       },
       {
+        href: '/faq',
+        activePath: '/faq',
+        label: 'FAQ',
+        icon: IconQuestion,
+        show: true,
+      },
+      {
         href: '/profile',
         activePath: '/profile',
         label: 'Manage team',
