@@ -820,9 +820,9 @@
     inset-inline: 0;
     inset-block-end: 100%;
     display: block;
-    block-size: 1.5rem;
+    block-size: 1px;
     pointer-events: none;
-    background: linear-gradient(to top, var(--background-l0), transparent);
+    background: var(--border);
     opacity: 0;
 
     @supports (animation-timeline: scroll()) {

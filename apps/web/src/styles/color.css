@@ -1,16 +1,16 @@
 :root {
-  --gray-1:   light-dark(#fcfcfc, #111111);
-  --gray-2:   light-dark(#f9f9f9, #191919);
-  --gray-3:   light-dark(#f0f0f0, #222222);
-  --gray-4:   light-dark(#e8e8e8, #2a2a2a);
-  --gray-5:   light-dark(#e0e0e0, #313131);
-  --gray-6:   light-dark(#d9d9d9, #3a3a3a);
-  --gray-7:   light-dark(#cecece, #484848);
-  --gray-8:   light-dark(#bbbbbb, #606060);
-  --gray-9:   light-dark(#8d8d8d, #6e6e6e);
-  --gray-10:  light-dark(#838383, #7b7b7b);
-  --gray-11:  light-dark(#646464, #b4b4b4);
-  --gray-12:  light-dark(#202020, #eeeeee);
+  --gray-1:   light-dark(#f5ead7, #181613);
+  --gray-2:   light-dark(#f1e4cf, #211e1b);
+  --gray-3:   light-dark(#eedfc7, #2b2723);
+  --gray-4:   light-dark(#e8d7bd, #342e29);
+  --gray-5:   light-dark(#e1ceb0, #3e372f);
+  --gray-6:   light-dark(#dac5a7, #4a4137);
+  --gray-7:   light-dark(#cbb595, #594e42);
+  --gray-8:   light-dark(#aa9377, #766657);
+  --gray-9:   light-dark(#897359, #8d7b67);
+  --gray-10:  light-dark(#77634f, #a38f77);
+  --gray-11:  light-dark(#594734, #c7b398);
+  --gray-12:  light-dark(#251c14, #f2e3cb);
   --gray-a1:  light-dark(#00000003, #00000000);
   --gray-a2:  light-dark(#00000006, #ffffff09);
   --gray-a3:  light-dark(#0000000f, #ffffff12);
@@ -489,9 +489,9 @@
   --foreground-l4: var(--gray-8);
   --foreground-l5: light-dark(var(--gray-8), var(--gray-7));
 
-  --background-accent:            var(--sky-4);
-  --background-accent-hover:      var(--sky-5);
-  --foreground-accent:            var(--sky-11);
+  --background-accent:            light-dark(#f8dedc, #3c1010);
+  --background-accent-hover:      light-dark(#f3cdca, #471212);
+  --foreground-accent:            light-dark(#9e1115, #ff4a43);
   --background-destructive:       var(--red-4);
   --background-destructive-hover: var(--red-5);
   --foreground-destructive:       var(--red-11);
@@ -527,7 +527,7 @@
   --foreground-tenth:   var(--pink-9);
 
   --foreground-prose:             var(--gray-11);
-  --foreground-prose-link:        var(--sky-11);
+  --foreground-prose-link:        var(--foreground-accent);
   --foreground-prose-inline-code: var(--red-11);
 
   --background-red-l0:       var(--red-a3);

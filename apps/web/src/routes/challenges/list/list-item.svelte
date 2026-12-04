@@ -85,11 +85,6 @@
     padding: 0.75rem 2.25rem;
     text-align: start;
     cursor: pointer;
-    --edge-soft: color-mix(
-      in srgb,
-      var(--edge-color, transparent) 20%,
-      transparent
-    );
 
     &:hover {
       background: var(--category-background-l1-hover);
@@ -107,17 +102,14 @@
 
     &[data-blood='gold'] {
       --edge-color: var(--foreground-gold-l0);
-      --edge-soft: var(--background-gold);
     }
 
     &[data-blood='silver'] {
       --edge-color: var(--foreground-silver-l0);
-      --edge-soft: var(--background-silver);
     }
 
     &[data-blood='bronze'] {
       --edge-color: var(--foreground-bronze-l0);
-      --edge-soft: var(--background-bronze);
     }
 
     &[data-solved]::before,
@@ -126,28 +118,15 @@
       position: absolute;
       inset-block: 0;
       inset-inline-start: 0;
-      inline-size: 9rem;
+      inline-size: 3px;
       pointer-events: none;
-      background: linear-gradient(to right, var(--edge-soft), transparent);
+      background: var(--edge-color);
     }
 
     &[data-selected] {
+      background: var(--category-background-l0);
       box-shadow: inset 0 0 0 2px
         color-mix(in srgb, var(--category-foreground-l1) 25%, transparent);
-
-      &::after {
-        content: '';
-        position: absolute;
-        inset-block: 0;
-        inset-inline-end: 0;
-        inline-size: 24rem;
-        pointer-events: none;
-        background: linear-gradient(
-          to left,
-          var(--category-background-l0),
-          transparent
-        );
-      }
     }
 
     :global(svg[data-indicator]) {

@@ -250,26 +250,13 @@
   }
 
   checker-board {
-    --checker-size: 0.75rem;
-    --checker-color-1: var(--background-l2);
-    --checker-color-2: var(--background-l3);
     display: flex;
     flex: 1;
     overflow: auto;
     overscroll-behavior: none;
     padding: 1rem;
-    background-color: var(--checker-color-2);
-    background-image:
-      linear-gradient(45deg, var(--checker-color-1) 25%, transparent 25%),
-      linear-gradient(-45deg, var(--checker-color-1) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, var(--checker-color-1) 75%),
-      linear-gradient(-45deg, transparent 75%, var(--checker-color-1) 75%);
-    background-size: calc(var(--checker-size) * 2) calc(var(--checker-size) * 2);
-    background-position:
-      0 0,
-      0 var(--checker-size),
-      var(--checker-size) calc(var(--checker-size) * -1),
-      calc(var(--checker-size) * -1) 0;
+    background: var(--background-l3) url('$lib/assets/transparency-grid.png');
+    background-size: 1.5rem 1.5rem;
 
     :global(screenshot-preview) {
       flex-shrink: 0;

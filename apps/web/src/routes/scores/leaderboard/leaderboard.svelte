@@ -413,7 +413,7 @@
     --score-diagonal-overflow: 96px;
     --score-team-column-width: 100%;
     --score-mobile-graph-height: 12rem;
-    --score-fade-size: 1.5rem;
+    --score-fade-size: 1px;
     --score-fade-inset-top: 0px;
     --score-fade-inset-bottom: 0px;
     --score-fade-region-top: calc(
@@ -449,6 +449,7 @@
     z-index: 14;
     display: block;
     pointer-events: none;
+    background: var(--border);
     opacity: 0;
 
     @supports (animation-timeline: scroll()) {
@@ -485,7 +486,6 @@
       );
       inset-inline: 0;
       block-size: var(--score-fade-size);
-      background: linear-gradient(to bottom, var(--background-l0), transparent);
     }
 
     &[data-edge='bottom'] {
@@ -494,7 +494,6 @@
       );
       inset-inline: 0;
       block-size: var(--score-fade-size);
-      background: linear-gradient(to top, var(--background-l0), transparent);
     }
 
     &[data-edge='left'],
@@ -571,13 +570,6 @@
     position: relative;
     inline-size: 100%;
     contain: layout style;
-    /* not one huge repeating-linear-gradient because firefox misrenders giant gradient primitives??? */
-    background-image: linear-gradient(
-      to bottom,
-      var(--background-l2) 0 var(--score-row-height),
-      transparent var(--score-row-height)
-    );
-    background-size: 100% var(--score-row-height-full);
   }
 
   virtual-row {
@@ -622,7 +614,7 @@
   row-team {
     --rank-fg-l0: var(--foreground-l0);
     --rank-fg-l1: var(--foreground-l3);
-    --rank-glow: transparent;
+    --rank-tint: transparent;
     position: relative;
     z-index: 0;
     display: flex;
@@ -656,32 +648,31 @@
     }
 
     &[data-ranked]::after {
-      inline-size: min(24rem, 100%);
-      background: linear-gradient(to right, var(--rank-glow), transparent);
+      background: var(--rank-tint);
     }
 
     &[data-rank='first'] {
       --rank-fg-l0: var(--foreground-gold-l0);
       --rank-fg-l1: var(--foreground-gold-l1);
-      --rank-glow: var(--background-gold);
+      --rank-tint: var(--background-gold);
     }
 
     &[data-rank='second'] {
       --rank-fg-l0: var(--foreground-silver-l0);
       --rank-fg-l1: var(--foreground-silver-l1);
-      --rank-glow: var(--background-silver);
+      --rank-tint: var(--background-silver);
     }
 
     &[data-rank='third'] {
       --rank-fg-l0: var(--foreground-bronze-l0);
       --rank-fg-l1: var(--foreground-bronze-l1);
-      --rank-glow: var(--background-bronze);
+      --rank-tint: var(--background-bronze);
     }
 
     &[data-rank='self'] {
       --rank-fg-l0: var(--foreground-self-l0);
       --rank-fg-l1: var(--foreground-self-l1);
-      --rank-glow: var(--jade-a3);
+      --rank-tint: var(--jade-a3);
     }
 
     &[data-current]::before {
@@ -710,19 +701,17 @@
       inset-block-end: var(--score-fade-rail);
       inline-size: var(--score-fade-size);
       /* unlike top/bottom these don't move with the pinned self row, so they
-         sit above the sticky header (z 20) and self row (z 15) to fade their
-         horizontally scrolling cells at the column boundary */
+         sit above the sticky header (z 20) and self row (z 15) to mark the
+         boundary of the horizontally scrolling cells */
       z-index: 21;
     }
 
     edge-fade[data-edge='left'] {
       inset-inline-start: var(--score-team-column-width);
-      background: linear-gradient(to right, var(--background-l0), transparent);
     }
 
     edge-fade[data-edge='right'] {
       inset-inline-end: 0;
-      background: linear-gradient(to left, var(--background-l0), transparent);
     }
 
     mobile-graph {

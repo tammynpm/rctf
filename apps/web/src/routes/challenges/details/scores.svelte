@@ -275,7 +275,6 @@
                   delta={score.pointDelta}
                   role={getRankTier(isSelf, rank, score.userId)}
                   sparkline={sparklineByTeam.get(score.userId) ?? []}
-                  sparklineId={score.userId}
                 />
               </ChallengeDetailsRow>
             </row-slot>

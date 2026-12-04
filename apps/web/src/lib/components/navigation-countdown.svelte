@@ -8,12 +8,18 @@
   const startTime = $derived(clientConfig?.startTime ?? 0)
   const endTime = $derived(clientConfig?.endTime ?? 0)
 
+  // The development sample leaves the event dates open until they are announced.
+  const hasSchedule = $derived(
+    (startTime > 0 || endTime > 0) &&
+      !(startTime === 0 && endTime === 99_999_999_999_999)
+  )
+
   let now = $state(Date.now())
   const hasStarted = $derived(now >= startTime)
   const hasEnded = $derived(now >= endTime)
 
   $effect(() => {
-    if (hasEnded) return
+    if (!hasSchedule || hasEnded) return
     const interval = setInterval(() => (now = Date.now()), 1000)
     return () => clearInterval(interval)
   })
@@ -40,7 +46,7 @@
   })
 </script>
 
-{#if clientConfig && (startTime > 0 || endTime > 0)}
+{#if hasSchedule}
   <nav-countdown>
     <countdown-time>{text}</countdown-time>
     <countdown-label>{label}</countdown-label>

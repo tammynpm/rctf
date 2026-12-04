@@ -597,11 +597,6 @@
     inline-size: 100%;
     padding: 0.5rem 2.25rem;
     background: var(--category-background-l1);
-    --edge-soft: color-mix(
-      in srgb,
-      var(--edge-color, transparent) 20%,
-      transparent
-    );
 
     &[data-solved] {
       --edge-color: var(--foreground-success);
@@ -625,9 +620,9 @@
       position: absolute;
       inset-block: 0;
       inset-inline-start: 0;
-      inline-size: 9rem;
+      inline-size: 3px;
       pointer-events: none;
-      background: linear-gradient(to right, var(--edge-soft), transparent);
+      background: var(--edge-color);
     }
 
     :global(svg[data-indicator]) {

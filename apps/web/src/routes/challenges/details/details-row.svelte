@@ -130,7 +130,7 @@
     --row-fg-l0: var(--foreground-nth-l0);
     --row-fg-l1: var(--foreground-nth-l1);
     --row-base: var(--background-l3);
-    --row-gradient: transparent;
+    --row-tint: transparent;
 
     position: relative;
     isolation: isolate;
@@ -157,13 +157,10 @@
     &::after {
       content: '';
       position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0;
+      inset: 0;
       z-index: -1;
-      inline-size: 24rem;
-      max-inline-size: 100%;
       border-radius: inherit;
-      background: linear-gradient(to right, var(--row-gradient), transparent);
+      background: var(--row-tint);
     }
 
     &[data-self] {
@@ -173,25 +170,25 @@
     &[data-variant='gold'] {
       --row-fg-l0: var(--foreground-gold-l0);
       --row-fg-l1: var(--foreground-gold-l1);
-      --row-gradient: var(--background-gold);
+      --row-tint: var(--background-gold);
     }
 
     &[data-variant='silver'] {
       --row-fg-l0: var(--foreground-silver-l0);
       --row-fg-l1: var(--foreground-silver-l1);
-      --row-gradient: var(--background-silver);
+      --row-tint: var(--background-silver);
     }
 
     &[data-variant='bronze'] {
       --row-fg-l0: var(--foreground-bronze-l0);
       --row-fg-l1: var(--foreground-bronze-l1);
-      --row-gradient: var(--background-bronze);
+      --row-tint: var(--background-bronze);
     }
 
     &[data-variant='self'] {
       --row-fg-l0: var(--foreground-self-l0);
       --row-fg-l1: var(--foreground-self-l1);
-      --row-gradient: var(--jade-a3);
+      --row-tint: var(--jade-a3);
     }
 
     &:has(a[data-part='name']:focus-visible) {

@@ -92,22 +92,9 @@
     }
 
     &[data-selected] {
+      background: var(--category-background-l0);
       box-shadow: inset 0 0 0 2px
         color-mix(in srgb, var(--category-foreground-l1) 25%, transparent);
-
-      &::after {
-        content: '';
-        position: absolute;
-        inset-block: 0;
-        inset-inline-end: 0;
-        inline-size: 24rem;
-        pointer-events: none;
-        background: linear-gradient(
-          to left,
-          var(--category-background-l0),
-          transparent
-        );
-      }
     }
   }
 

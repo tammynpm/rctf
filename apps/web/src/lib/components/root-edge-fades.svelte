@@ -13,18 +13,17 @@
     inset-inline: 0;
     z-index: 0;
     display: block;
-    block-size: 1.5rem;
+    block-size: 1px;
+    background: var(--border);
     pointer-events: none;
     opacity: 0;
 
     &[data-edge='top'] {
       inset-block-start: var(--header-height);
-      background: linear-gradient(to bottom, var(--background-l0), transparent);
     }
 
     &[data-edge='bottom'] {
       inset-block-end: 0;
-      background: linear-gradient(to top, var(--background-l0), transparent);
     }
 
     @supports (animation-timeline: scroll()) {

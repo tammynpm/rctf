@@ -38,26 +38,17 @@
     inset-inline: 0;
     z-index: 1;
     display: block;
-    block-size: 1.5rem;
+    block-size: 1px;
+    background: var(--fade-color, var(--border));
     pointer-events: none;
     opacity: 0;
 
     &[data-edge='top'] {
       inset-block-start: var(--fade-inset-top);
-      background: linear-gradient(
-        to bottom,
-        var(--fade-color, var(--background-l2)),
-        transparent
-      );
     }
 
     &[data-edge='bottom'] {
       inset-block-end: var(--fade-inset-bottom);
-      background: linear-gradient(
-        to top,
-        var(--fade-color, var(--background-l2)),
-        transparent
-      );
     }
 
     @supports (animation-timeline: scroll()) {

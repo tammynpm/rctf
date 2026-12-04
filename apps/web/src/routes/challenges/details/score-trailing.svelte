@@ -7,10 +7,9 @@
     delta: number | undefined
     role: string
     sparkline: SparklinePoint[]
-    sparklineId: string
   }
 
-  let { points, delta, role, sparkline, sparklineId }: Props = $props()
+  let { points, delta, role, sparkline }: Props = $props()
 </script>
 
 <score-trailing>
@@ -19,7 +18,7 @@
     <ChallengePointDelta {delta} />
   </score-cell>
   <spark-slot data-series-role={role}>
-    <Sparkline data={sparkline} id={sparklineId} color="currentColor" />
+    <Sparkline data={sparkline} color="currentColor" />
   </spark-slot>
 </score-trailing>
 

@@ -89,7 +89,7 @@
     <small>{solveCount} solve{solveCount === 1 ? '' : 's'}</small>
   </score-points>
   <spark-slot>
-    <ScoresSparkline data={sparkline} id={entry.id} {color} />
+    <ScoresSparkline data={sparkline} {color} />
   </spark-slot>
 </score-total>
 

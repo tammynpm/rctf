@@ -48,13 +48,11 @@
 <script lang="ts">
   interface Props {
     data: SparklinePoint[]
-    id: string
     color: string
   }
 
-  let { data, id, color }: Props = $props()
+  let { data, color }: Props = $props()
 
-  const gradientId = $derived(`spark-${id}`)
   const pathD = $derived(getPath(data))
 </script>
 
@@ -65,23 +63,10 @@
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient
-          id={gradientId}
-          gradientUnits="userSpaceOnUse"
-          x1="0"
-          y1="0"
-          x2={WIDTH}
-          y2="0"
-        >
-          <stop offset="0%" stop-color={color} stop-opacity="0" />
-          <stop offset="100%" stop-color={color} stop-opacity="1" />
-        </linearGradient>
-      </defs>
       <path
         d={pathD}
         fill="none"
-        stroke="url(#{gradientId})"
+        stroke={color}
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -125,11 +110,7 @@
     display: block;
     inline-size: 100%;
     block-size: 0.125rem;
-    background: linear-gradient(
-      to right,
-      transparent,
-      color-mix(in oklab, var(--foreground-l5) 20%, transparent)
-    );
+    background: color-mix(in oklab, var(--foreground-l5) 20%, transparent);
     border-radius: var(--radius-full);
   }
 </style>

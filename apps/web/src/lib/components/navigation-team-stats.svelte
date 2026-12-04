@@ -50,8 +50,6 @@
           ? 'bronze'
           : 'nth'
   )
-
-  const gradientId = $props.id()
 </script>
 
 {#if user && globalPlace}
@@ -64,15 +62,8 @@
     </team-place>
     {#if path}
       <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" />
-            <stop offset="100%" />
-          </linearGradient>
-        </defs>
         <path
           d={path}
-          stroke="url(#{gradientId})"
           vector-effect="non-scaling-stroke"
         />
       </svg>
@@ -153,17 +144,10 @@
 
     path {
       fill: none;
+      stroke: var(--sparkline-stroke);
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
-    }
-
-    stop {
-      stop-color: var(--sparkline-stroke);
-
-      &:first-of-type {
-        stop-opacity: 0;
-      }
     }
   }
 
@@ -171,11 +155,7 @@
     display: block;
     flex: 1;
     block-size: 2px;
-    background: linear-gradient(
-      to right,
-      transparent,
-      color-mix(in oklab, var(--foreground-l5) 20%, transparent)
-    );
+    background: color-mix(in oklab, var(--foreground-l5) 20%, transparent);
     border-radius: var(--radius-full);
   }
 </style>

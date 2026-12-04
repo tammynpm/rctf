@@ -26,7 +26,7 @@
   const PAD_LEFT = 76
   const PAD_RIGHT = 8
   const ROW_INSET = 2
-  const GRADIENT_MAX = 140
+  const FULL_CLEAR_WASH_MAX = 140
 
   const componentId = $props.id()
   const uid = componentId.replace(/[^a-zA-Z0-9_-]/g, '-')
@@ -111,7 +111,6 @@
           {@const itemWidth = Math.max(0, xScale(item.value) - x0)}
           {@const clipId = `cat-clip-${uid}-${index}`}
           {@const hatchId = `cat-hatch-${uid}-${index}`}
-          {@const gradientId = `cat-grad-${uid}-${index}`}
           {@const hasHatch = (item.segments ?? []).some(
             segment => segment.hatched
           )}
@@ -251,19 +250,12 @@
               0,
               xScale(item.fullClearValue ?? item.value) - x0
             )}
-            <defs>
-              <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" data-grad-start />
-                <stop offset="100%" data-grad-end />
-              </linearGradient>
-            </defs>
             <rect
               data-full-wash
               x={x0}
               {y}
-              width={Math.min(GRADIENT_MAX, clearWidth)}
+              width={Math.min(FULL_CLEAR_WASH_MAX, clearWidth)}
               height={barHeight}
-              fill="url(#{gradientId})"
               rx="4"
             />
             <g data-full-check>
@@ -460,17 +452,9 @@
     stroke-width: 1.5;
   }
 
-  [data-grad-start] {
-    stop-color: var(--foreground-success);
-    stop-opacity: 0.22;
-  }
-
-  [data-grad-end] {
-    stop-color: var(--foreground-success);
-    stop-opacity: 0;
-  }
-
   [data-full-wash] {
+    fill: var(--foreground-success);
+    fill-opacity: 0.12;
     pointer-events: none;
   }
 

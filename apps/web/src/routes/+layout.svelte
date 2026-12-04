@@ -9,6 +9,7 @@
   import '../styles/prose.css'
   import '../styles/reveal.css'
   import '../styles/theme-visibility.css'
+  import { page } from '$app/state'
   import { QueryClientProvider } from '@tanstack/svelte-query'
   import favicon from '$lib/assets/favicon.svg'
   import Brainrot from '$lib/components/brainrot.svelte'
@@ -22,6 +23,7 @@
   import type { LayoutProps } from './$types'
 
   const { data, children }: LayoutProps = $props()
+  const isSplash = $derived(page.route.id === '/')
 
   onMount(() => {
     initAnalytics(data.clientConfig)
@@ -81,7 +83,7 @@
 </svelte:head>
 
 <QueryClientProvider client={data.queryClient}>
-  <app-shell>
+  <app-shell class:splash={isSplash}>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <Navigation />
 
@@ -89,7 +91,7 @@
       {@render children()}
     </main>
 
-    <RootEdgeFades />
+    {#if !isSplash}<RootEdgeFades />{/if}
   </app-shell>
 </QueryClientProvider>
 
@@ -103,6 +105,10 @@
     flex-direction: column;
     min-block-size: 100dvh;
     padding-block-start: var(--header-height);
+
+    &.splash {
+      padding-block-start: 0;
+    }
   }
 
   main {

@@ -103,7 +103,7 @@
   row-team {
     --rank-fg-l0: var(--foreground-self-l0);
     --rank-fg-l1: var(--foreground-self-l1);
-    --rank-glow: var(--jade-a3);
+    --rank-tint: var(--jade-a3);
     position: relative;
     z-index: 0;
     display: flex;
@@ -129,26 +129,25 @@
     }
 
     &::after {
-      inline-size: min(24rem, 100%);
-      background: linear-gradient(to right, var(--rank-glow), transparent);
+      background: var(--rank-tint);
     }
 
     &[data-rank='first'] {
       --rank-fg-l0: var(--foreground-gold-l0);
       --rank-fg-l1: var(--foreground-gold-l1);
-      --rank-glow: var(--background-gold);
+      --rank-tint: var(--background-gold);
     }
 
     &[data-rank='second'] {
       --rank-fg-l0: var(--foreground-silver-l0);
       --rank-fg-l1: var(--foreground-silver-l1);
-      --rank-glow: var(--background-silver);
+      --rank-tint: var(--background-silver);
     }
 
     &[data-rank='third'] {
       --rank-fg-l0: var(--foreground-bronze-l0);
       --rank-fg-l1: var(--foreground-bronze-l1);
-      --rank-glow: var(--background-bronze);
+      --rank-tint: var(--background-bronze);
     }
 
     @media (width >= 48rem) {

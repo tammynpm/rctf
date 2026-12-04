@@ -6,7 +6,6 @@
   import { page } from '$app/state'
   import wordmarkDark from '$lib/assets/wordmark-dark.svg'
   import wordmarkLight from '$lib/assets/wordmark-light.svg'
-  import ThemeToggle from '$lib/components/theme-toggle.svelte'
   import {
     IconCopy,
     IconFlagBannerFold,
@@ -157,7 +156,6 @@
         {/each}
       </nav>
       <sheet-footer>
-        <ThemeToggle />
         {#if user && !isArchived}
           {@const currentUser = user}
           <footer-actions>
@@ -277,7 +275,7 @@
   sheet-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: var(--space-2xs);
   }
 

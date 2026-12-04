@@ -7,7 +7,6 @@
   import NavigationButton from '$lib/components/navigation-button.svelte'
   import NavigationCountdown from '$lib/components/navigation-countdown.svelte'
   import NavigationMobile from '$lib/components/navigation-mobile.svelte'
-  import ThemeToggle from '$lib/components/theme-toggle.svelte'
   import {
     IconCopy,
     IconFlagBannerFold,
@@ -232,7 +231,6 @@
         {/snippet}
       </Tooltip>
     {/if}
-    <ThemeToggle />
   </nav-end>
 
   <NavigationMobile />

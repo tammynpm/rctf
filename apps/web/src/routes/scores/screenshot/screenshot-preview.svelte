@@ -228,7 +228,6 @@
               <sparkline-slot>
                 <ScoresSparkline
                   data={team.sparklineData}
-                  id={team.id}
                   color={team.color}
                 />
               </sparkline-slot>
@@ -434,31 +433,31 @@
   preview-row {
     --rank-fg-l0: var(--foreground-nth-l0);
     --rank-fg-l1: var(--foreground-nth-l1);
-    --rank-glow: transparent;
+    --rank-tint: transparent;
     display: flex;
 
     &[data-rank='first'] {
       --rank-fg-l0: var(--foreground-gold-l0);
       --rank-fg-l1: var(--foreground-gold-l1);
-      --rank-glow: var(--background-gold);
+      --rank-tint: var(--background-gold);
     }
 
     &[data-rank='second'] {
       --rank-fg-l0: var(--foreground-silver-l0);
       --rank-fg-l1: var(--foreground-silver-l1);
-      --rank-glow: var(--background-silver);
+      --rank-tint: var(--background-silver);
     }
 
     &[data-rank='third'] {
       --rank-fg-l0: var(--foreground-bronze-l0);
       --rank-fg-l1: var(--foreground-bronze-l1);
-      --rank-glow: var(--background-bronze);
+      --rank-tint: var(--background-bronze);
     }
 
     &[data-rank='self'] {
       --rank-fg-l0: var(--foreground-self-l0);
       --rank-fg-l1: var(--foreground-self-l1);
-      --rank-glow: var(--jade-a3);
+      --rank-tint: var(--jade-a3);
     }
 
     &[data-current] team-card,
@@ -491,12 +490,10 @@
     &::after {
       content: '';
       position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0;
+      inset: 0;
       z-index: -1;
-      inline-size: min(16rem, 100%);
       border-radius: inherit;
-      background: linear-gradient(to right, var(--rank-glow), transparent);
+      background: var(--rank-tint);
     }
   }
 

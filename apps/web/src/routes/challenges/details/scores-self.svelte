@@ -52,7 +52,6 @@
       delta={pointDelta}
       role="self"
       {sparkline}
-      sparklineId="{user.id}-pinned"
     />
   </ChallengeDetailsRow>
 {/if}
