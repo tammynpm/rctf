@@ -2,15 +2,18 @@ import {
   IconBomb,
   IconBoxingGlove,
   IconCloud,
+  IconCpu,
   IconCrown,
   IconDiceFive,
   IconEye,
   IconFingerprint,
   IconFlagBanner,
+  IconGlobeHemisphereWest,
   IconGraph,
   IconKey,
   IconPiggyBank,
   IconPuzzlePiece,
+  IconRobot,
   IconSmiley,
 } from '$lib/icons'
 import type { Component } from 'svelte'
@@ -49,6 +52,9 @@ export const categoryOrder = [
   'misc',
   'ppc',
   'osint',
+  'hardware',
+  'arg',
+  'llm',
 ]
 
 export const scoreboardCategoryOrder = [
@@ -63,6 +69,9 @@ export const scoreboardCategoryOrder = [
   'misc',
   'ppc',
   'osint',
+  'hardware',
+  'arg',
+  'llm',
   'sanity',
 ]
 
@@ -132,6 +141,21 @@ export const categoryConfigs: Record<string, CategoryConfig> = {
     name: 'OSINT',
     icon: IconEye,
     color: 'gray',
+  },
+  hardware: {
+    name: 'Hardware',
+    icon: IconCpu,
+    color: 'teal',
+  },
+  arg: {
+    name: 'Alternate Reality Game',
+    icon: IconGlobeHemisphereWest,
+    color: 'crimson',
+  },
+  llm: {
+    name: 'LLM',
+    icon: IconRobot,
+    color: 'sky',
   },
 }
 
